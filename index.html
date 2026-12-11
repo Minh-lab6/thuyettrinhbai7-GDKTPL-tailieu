@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b0b0b">
+<title>Hồ sơ tương tác | Bài 7 GDKTPL 10</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=DM+Serif+Display&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0b0b;--panel:#151515;--panel2:#1d1b17;--gold:#d8b56d;--gold2:#f3dfad;--text:#f4efe4;--muted:#b8b1a4;--line:#403725;--green:#86c99b;--red:#e58a80}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 80% 0%,#392a14 0,transparent 34%),var(--bg);color:var(--text);font:15px/1.75 'Be Vietnam Pro',sans-serif}
+a{color:var(--gold2)}button{font:inherit;cursor:pointer}.shell{max-width:1120px;margin:auto;padding:0 24px}
+header{position:sticky;top:0;z-index:10;background:#0b0b0beF;border-bottom:1px solid var(--line);backdrop-filter:blur(12px)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:68px}.logo{font-weight:800;letter-spacing:.12em;color:var(--gold2);font-size:12px}.navlinks{display:flex;gap:18px;flex-wrap:wrap}.navlinks a{text-decoration:none;color:var(--muted);font-size:12px}.navlinks a:hover{color:var(--gold2)}
+.hero{padding:76px 0 58px}.eyebrow{color:var(--gold);letter-spacing:.2em;text-transform:uppercase;font-size:11px;font-weight:700}.hero h1{font:clamp(42px,7vw,76px)/1.08 'DM Serif Display',serif;max-width:850px;margin:16px 0}.hero h1 span,.gold{color:var(--gold2)}.lead{max-width:750px;color:var(--muted);font-size:17px}.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}.btn{border:1px solid var(--gold);padding:11px 18px;background:var(--gold);color:#17120a;font-weight:800;border-radius:5px}.btn.alt{background:transparent;color:var(--gold2)}.meta{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}.tag{border:1px solid var(--line);border-radius:99px;padding:5px 11px;color:var(--muted);font-size:11px}
+main{padding-bottom:80px}.section{padding:42px 0;border-top:1px solid var(--line);scroll-margin-top:85px}.section h2{font:clamp(29px,4vw,43px)/1.2 'DM Serif Display',serif;margin:8px 0 12px}.section-intro{color:var(--muted);max-width:780px;margin-top:0}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}.grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}.card{background:linear-gradient(145deg,#1b1915,#111);border:1px solid var(--line);padding:22px;border-radius:9px}.card h3{margin:0 0 7px;color:var(--gold2);font-size:17px}.card p{margin:0;color:#d0c9bc}.num{color:var(--gold);font-size:11px;letter-spacing:.16em;font-weight:800;margin-bottom:10px}.callout{border-left:3px solid var(--gold);background:#19160f;padding:18px 22px;margin:20px 0;color:#e6dcc8}
+table{width:100%;border-collapse:collapse;background:#111}th,td{border:1px solid var(--line);padding:13px;text-align:left;vertical-align:top}th{color:var(--gold2);background:#201a10;font-size:13px}td{color:#d0c9bc;font-size:13px}
+details{background:#151515;border:1px solid var(--line);border-radius:7px;margin:10px 0;padding:13px 16px}summary{cursor:pointer;color:var(--gold2);font-weight:700}details p{color:var(--muted);margin-bottom:3px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}.tab{background:#171717;border:1px solid var(--line);color:var(--muted);padding:9px 14px;border-radius:5px}.tab.active{background:#342818;color:var(--gold2);border-color:var(--gold)}.tabpane{display:none}.tabpane.active{display:block}
+.scenario{background:linear-gradient(145deg,#201a10,#121212);border:1px solid var(--line);padding:24px;border-radius:10px}.scenario label{display:block;color:var(--gold2);font-weight:700;margin:13px 0 5px}.scenario select{width:100%;max-width:500px;background:#0c0c0c;color:var(--text);padding:11px;border:1px solid var(--line);border-radius:5px}.result{margin-top:16px;padding:16px;background:#111;border:1px solid var(--gold);border-radius:6px;color:#e8deca;min-height:70px}
+.flashwrap{display:flex;align-items:center;gap:12px}.flash{min-height:170px;flex:1;background:linear-gradient(145deg,#241d11,#111);border:1px solid var(--gold);border-radius:10px;padding:25px;display:grid;place-items:center;text-align:center;font-size:20px;font-weight:700;color:var(--gold2)}.flash small{display:block;font-size:12px;color:var(--muted);font-weight:400;margin-top:8px}.quiz{background:#151515;border:1px solid var(--line);padding:22px;border-radius:9px}.answers{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:15px}.answer{background:#0e0e0e;color:var(--text);border:1px solid var(--line);padding:12px;text-align:left;border-radius:5px}.answer:hover{border-color:var(--gold)}.answer.correct{border-color:var(--green);background:#14251a}.answer.wrong{border-color:var(--red);background:#2b1715}.feedback{color:var(--gold2);min-height:28px;margin-top:12px}.progress{height:5px;background:#29251e;border-radius:10px;overflow:hidden;margin:12px 0}.progress span{display:block;height:100%;width:0;background:var(--gold);transition:.3s}
+footer{border-top:1px solid var(--line);padding:30px 0 50px;color:var(--muted);font-size:12px}.small{font-size:12px;color:var(--muted)}.top{position:fixed;right:18px;bottom:18px;border:1px solid var(--gold);background:#17130d;color:var(--gold2);padding:10px 13px;border-radius:50%;text-decoration:none}
+@media(max-width:720px){.nav{align-items:flex-start;padding:14px 0;flex-direction:column}.navlinks{gap:12px}.grid,.grid.three,.answers{grid-template-columns:1fr}.hero{padding-top:50px}.shell{padding:0 17px}table{display:block;overflow-x:auto}.flashwrap{align-items:stretch}.flash{font-size:16px;padding:18px}}
+@media print{body{background:white;color:#111}.nav,.hero-actions,.tabs,.btn,.top,.quiz button{display:none!important}.card,.section,.scenario,details{break-inside:avoid;background:white;color:#111;border-color:#aaa}.card p,td,.section-intro,details p{color:#222}.hero h1,.section h2,.card h3{color:#222}.section{padding:18px 0}}
+</style>
+</head>
+<body>
+<header><div class="shell nav"><div class="logo">♠ GDKTPL / STUDY FILE</div><nav class="navlinks"><a href="#tongquan">Tổng quan</a><a href="#mohinh">Mô hình</a><a href="#thuchanh">Tình huống</a><a href="#ghinho">Ghi nhớ</a><a href="#kiemtra">Tự kiểm tra</a></nav></div></header>
+<div class="shell">
+<section class="hero">
+<div class="eyebrow">TÀI LIỆU HỌC TẬP TƯƠNG TÁC · LỚP 10 · KẾT NỐI TRI THỨC</div>
+<h1>BÀI 7 — <span>SẢN XUẤT KINH DOANH</span> & CÁC MÔ HÌNH</h1>
+<p class="lead">Một cuốn hồ sơ học tập ngắn gọn để đọc, khám phá, so sánh và tự kiểm tra kiến thức. Nội dung phát triển từ website thuyết trình THE MONEY EMPIRE, nhưng được sắp xếp lại theo cách học và ôn tập.</p>
+<div class="hero-actions"><a class="btn" href="#tongquan">Bắt đầu học ↓</a><button class="btn alt" onclick="window.print()">In / lưu PDF</button></div>
+<div class="meta"><span class="tag">Kiến thức trọng tâm</span><span class="tag">Bảng so sánh</span><span class="tag">Tình huống thực tế</span><span class="tag">Flashcard</span><span class="tag">Quiz tương tác</span></div>
+</section>
+<main>
+<section class="section" id="tongquan">
+<div class="eyebrow">01 · NỀN TẢNG</div><h2>Hiểu đúng trước khi đi sâu</h2>
+<p class="section-intro">Sản xuất và kinh doanh có liên quan chặt chẽ nhưng không đồng nghĩa. Hãy phân biệt hai khái niệm cốt lõi.</p>
+<div class="grid">
+<article class="card"><div class="num">KHÁI NIỆM 01</div><h3>Sản xuất</h3><p>Quá trình con người sử dụng các yếu tố đầu vào như lao động, vốn, nguyên liệu và công nghệ để tạo ra sản phẩm hoặc dịch vụ đáp ứng nhu cầu.</p></article>
+<article class="card"><div class="num">KHÁI NIỆM 02</div><h3>Kinh doanh</h3><p>Hoạt động đầu tư, tổ chức sản xuất và/hoặc cung ứng, trao đổi sản phẩm, dịch vụ trên thị trường nhằm mục đích tìm kiếm lợi nhuận theo quy định pháp luật.</p></article>
+</div>
+<div class="callout"><b>Chốt kiến thức:</b> Sản xuất tạo ra sản phẩm hoặc dịch vụ; kinh doanh tổ chức hoạt động để đưa giá trị đó đến thị trường. Một hoạt động kinh doanh có thể bao gồm nhiều công đoạn khác nhau.</div>
+<h3>Vai trò của sản xuất kinh doanh</h3>
+<div class="grid three">
+<div class="card"><h3>Đối với xã hội</h3><p>Cung cấp hàng hóa, dịch vụ và đáp ứng nhu cầu đời sống.</p></div>
+<div class="card"><h3>Đối với người lao động</h3><p>Tạo việc làm, thu nhập và cơ hội phát triển năng lực.</p></div>
+<div class="card"><h3>Đối với nền kinh tế</h3><p>Thúc đẩy lưu thông, đổi mới, tăng trưởng và phát triển địa phương.</p></div>
+</div>
+</section>
+<section class="section" id="mohinh">
+<div class="eyebrow">02 · CÁC MÔ HÌNH</div><h2>Ba mô hình thường gặp</h2>
+<p class="section-intro">Mỗi mô hình có cách tổ chức, mục tiêu và đặc điểm riêng. Đọc các thẻ dưới đây rồi mở phần so sánh.</p>
+<div class="tabs" role="tablist"><button class="tab active" data-tab="house">Hộ kinh doanh</button><button class="tab" data-tab="coop">Hợp tác xã</button><button class="tab" data-tab="company">Doanh nghiệp</button></div>
+<div class="tabpane active" id="house"><div class="card"><div class="num">MODEL 01</div><h3>Hộ kinh doanh</h3><p>Thường phù hợp hoạt động có quy mô nhỏ hoặc vừa, cách tổ chức gọn, do một cá nhân hoặc các thành viên hộ gia đình đăng ký thành lập theo quy định. Chủ thể đăng ký cần tìm hiểu nghĩa vụ về thuế, lao động, giấy phép chuyên ngành và trách nhiệm tài sản theo pháp luật hiện hành.</p><p class="small">Ví dụ minh họa: tiệm bánh gia đình, cửa hàng tạp hóa, quán ăn nhỏ.</p></div></div>
+<div class="tabpane" id="coop"><div class="card"><div class="num">MODEL 02</div><h3>Hợp tác xã</h3><p>Là tổ chức kinh tế tập thể có tư cách pháp nhân, do các thành viên tự nguyện thành lập, hợp tác và tương trợ trong sản xuất, kinh doanh. Thành viên cùng tham gia, cùng sử dụng dịch vụ hoặc hỗ trợ nhau để đạt lợi ích chung theo nguyên tắc của hợp tác xã.</p><p class="small">Ví dụ minh họa: hợp tác xã nông nghiệp cùng thu mua, sơ chế và tiêu thụ nông sản của thành viên.</p></div></div>
+<div class="tabpane" id="company"><div class="card"><div class="num">MODEL 03</div><h3>Doanh nghiệp</h3><p>Doanh nghiệp được thành lập hoặc đăng ký theo quy định pháp luật, có tên riêng, tài sản và trụ sở giao dịch. Có nhiều loại hình như doanh nghiệp tư nhân, công ty hợp danh, công ty trách nhiệm hữu hạn và công ty cổ phần; mỗi loại có cơ cấu sở hữu và chế độ trách nhiệm khác nhau.</p><p class="small">Ví dụ minh họa: công ty sản xuất thực phẩm, công ty phần mềm, công ty vận tải.</p></div></div>
+<h3 style="margin-top:25px">Bảng so sánh nhanh</h3>
+<table><thead><tr><th>Tiêu chí</th><th>Hộ kinh doanh</th><th>Hợp tác xã</th><th>Doanh nghiệp</th></tr></thead><tbody>
+<tr><th>Mục tiêu tổ chức</th><td>Tổ chức hoạt động kinh doanh của cá nhân/hộ gia đình.</td><td>Hợp tác, tương trợ và đáp ứng nhu cầu chung của thành viên.</td><td>Tiến hành hoạt động kinh doanh theo loại hình đã đăng ký.</td></tr>
+<tr><th>Chủ thể tham gia</th><td>Một cá nhân hoặc thành viên hộ gia đình theo quy định.</td><td>Các thành viên tự nguyện tham gia.</td><td>Tùy loại hình: một hoặc nhiều chủ sở hữu/thành viên/cổ đông.</td></tr>
+<tr><th>Quy mô</th><td>Thường gọn, quy mô nhỏ; không phải tiêu chí pháp lý duy nhất.</td><td>Phụ thuộc số thành viên và hoạt động hợp tác.</td><td>Đa dạng, từ nhỏ đến lớn.</td></tr>
+<tr><th>Điểm cần chú ý</th><td>Nghĩa vụ và trách nhiệm của chủ hộ theo quy định hiện hành.</td><td>Nguyên tắc tự nguyện, dân chủ, bình đẳng, cùng có lợi.</td><td>Trách nhiệm tài sản và quản trị phụ thuộc loại hình doanh nghiệp.</td></tr>
+</tbody></table>
+<p class="small">Bảng dùng để học khái quát, không thay thế tư vấn pháp lý. Quy định cụ thể có thể thay đổi; khi thành lập cơ sở kinh doanh cần kiểm tra văn bản pháp luật đang có hiệu lực.</p>
+</section>
+<section class="section" id="thuchanh">
+<div class="eyebrow">03 · VẬN DỤNG</div><h2>Thử chọn mô hình cho một ý tưởng</h2>
+<p class="section-intro">Tình huống: nhóm bạn muốn làm và bán bánh tại địa phương. Hãy chọn đặc điểm phù hợp để xem gợi ý thảo luận.</p>
+<div class="scenario">
+<label for="scale">Quy mô dự kiến</label><select id="scale"><option value="small">Nhỏ, bắt đầu từ gia đình</option><option value="group">Nhiều người cùng góp sức, cùng sử dụng dịch vụ</option><option value="grow">Muốn mở rộng, thuê nhân viên và phát triển thành công ty</option></select>
+<label for="goal">Mục tiêu tổ chức</label><select id="goal"><option value="owner">Một người hoặc gia đình chủ động điều hành</option><option value="shared">Các thành viên cùng hợp tác, tương trợ</option><option value="capital">Tổ chức hoạt động theo cơ cấu doanh nghiệp</option></select>
+<button class="btn" style="margin-top:18px" onclick="recommend()">Xem gợi ý</button>
+<div class="result" id="recommendation" aria-live="polite">Chọn hai tiêu chí rồi nhấn “Xem gợi ý”.</div>
+</div>
+<div class="callout"><b>Câu hỏi thảo luận:</b> Ngoài mô hình, nhóm cần chuẩn bị những gì? Gợi ý: khảo sát khách hàng, tính chi phí, nguồn vốn, nguyên liệu, nhân lực, chất lượng và an toàn thực phẩm, phương án bán hàng, nghĩa vụ pháp lý.</div>
+</section>
+<section class="section" id="ghinho">
+<div class="eyebrow">04 · ÔN TẬP NHANH</div><h2>Flashcard ghi nhớ</h2>
+<p class="section-intro">Nhấn vào thẻ để lật giữa câu hỏi và đáp án.</p>
+<div class="flashwrap"><button class="tab" onclick="moveCard(-1)" aria-label="Thẻ trước">←</button><button class="flash" id="flash" onclick="flipCard()">Sản xuất là gì?<small>Nhấn để xem đáp án</small></button><button class="tab" onclick="moveCard(1)" aria-label="Thẻ tiếp">→</button></div>
+<p class="small" id="flashcount" style="text-align:center">Thẻ 1 / 5</p>
+<details><summary>Mở rộng: những điều cần nhớ khi lựa chọn mô hình</summary><p>Cân nhắc số người tham gia, nguồn vốn, quy mô, ngành nghề, mức độ rủi ro, nhu cầu quản trị, khả năng mở rộng và quy định pháp luật. Không có mô hình nào tốt nhất trong mọi hoàn cảnh.</p></details>
+</section>
+<section class="section" id="kiemtra">
+<div class="eyebrow">05 · TỰ ĐÁNH GIÁ</div><h2>Kiểm tra kiến thức</h2>
+<p class="section-intro">5 câu hỏi trắc nghiệm. Chọn một đáp án cho mỗi câu để xem giải thích và điểm số.</p>
+<div class="quiz"><div style="display:flex;justify-content:space-between;gap:10px"><b id="qcount">Câu 1 / 5</b><span class="small" id="score">Đúng: 0</span></div><div class="progress"><span id="bar"></span></div><h3 id="question">Sản xuất kinh doanh có vai trò nào sau đây?</h3><div class="answers" id="answers"></div><div class="feedback" id="feedback" aria-live="polite"></div><button class="btn" id="next" style="display:none;margin-top:10px" onclick="nextQuestion()">Câu tiếp theo →</button></div>
+</section>
+<section class="section" id="nguon">
+<div class="eyebrow">06 · TÀI LIỆU THAM KHẢO</div><h2>Đọc thêm & đối chiếu</h2>
+<ul>
+<li>Sách giáo khoa <i>Giáo dục kinh tế và pháp luật 10 — Kết nối tri thức với cuộc sống</i>, Bài 7. Dùng làm tài liệu học tập chính.</li>
+<li><a href="https://vanban.chinhphu.vn/" target="_blank" rel="noopener">Cổng văn bản Chính phủ</a> — tra cứu văn bản pháp luật hiện hành về doanh nghiệp, hợp tác xã và đăng ký kinh doanh.</li>
+<li><a href="https://vbpl.vn/" target="_blank" rel="noopener">Cơ sở dữ liệu quốc gia về văn bản pháp luật</a> — kiểm tra hiệu lực và nội dung văn bản.</li>
+</ul>
+<p class="small">Tài liệu này là bản tóm tắt học tập, không phải văn bản pháp lý hay nội dung thay thế SGK. Ví dụ nhân vật và tình huống chỉ nhằm minh họa cho hoạt động sản xuất kinh doanh.</p>
+</section>
+</main>
+</div>
+<footer><div class="shell">THE MONEY EMPIRE · HỒ SƠ HỌC TẬP BÀI 7 · GDKTPL 10<br><span class="small">Thiết kế theo phong cách đen – vàng; có thể dùng trên máy tính và điện thoại.</span></div></footer>
+<a class="top" href="#" aria-label="Lên đầu trang">↑</a>
+<script>
+document.querySelectorAll('.tab[data-tab]').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('.tab[data-tab]').forEach(x=>x.classList.remove('active'));document.querySelectorAll('.tabpane').forEach(x=>x.classList.remove('active'));btn.classList.add('active');document.getElementById(btn.dataset.tab).classList.add('active')}));
+function recommend(){const s=document.getElementById('scale').value,g=document.getElementById('goal').value;let title,why;if(g==='shared'||s==='group'){title='Nên tìm hiểu mô hình hợp tác xã';why='Nếu nhiều người tự nguyện cùng hợp tác, tương trợ và có nhu cầu chung, hợp tác xã là mô hình đáng cân nhắc. Nhóm cần làm rõ thành viên, phương án hợp tác và nguyên tắc hoạt động.'}else if(g==='capital'||s==='grow'){title='Nên tìm hiểu các loại hình doanh nghiệp';why='Nếu định hướng mở rộng, tổ chức nhân sự và hoạt động theo cơ cấu công ty, hãy so sánh các loại hình doanh nghiệp. Cần cân nhắc vốn, quản trị và trách nhiệm pháp lý.'}else{title='Có thể tìm hiểu mô hình hộ kinh doanh';why='Nếu bắt đầu ở quy mô gia đình và một người/hộ đứng ra tổ chức, mô hình hộ kinh doanh có thể phù hợp để nghiên cứu. Hãy kiểm tra điều kiện đăng ký, thuế và nghĩa vụ liên quan.'}document.getElementById('recommendation').innerHTML='<b style="color:var(--gold2)">'+title+'</b><br>'+why+'<br><span class="small">Đây là gợi ý học tập theo tình huống, không phải kết luận pháp lý.</span>'}
+const cards=[['Sản xuất là gì?','Là quá trình sử dụng các yếu tố đầu vào để tạo ra sản phẩm hoặc dịch vụ đáp ứng nhu cầu.'],['Kinh doanh hướng tới mục đích nào?','Tổ chức hoạt động trên thị trường nhằm tìm kiếm lợi nhuận theo quy định pháp luật.'],['Hợp tác xã có đặc điểm nổi bật nào?','Các thành viên tự nguyện hợp tác, tương trợ và cùng hướng tới lợi ích chung.'],['Doanh nghiệp gồm những loại hình nào?','Ví dụ: doanh nghiệp tư nhân, công ty hợp danh, công ty TNHH và công ty cổ phần.'],['Khi chọn mô hình cần cân nhắc gì?','Số người tham gia, vốn, quy mô, ngành nghề, rủi ro, quản trị và quy định pháp luật.']];
+let ci=0,flipped=false;function showCard(){const el=document.getElementById('flash');el.innerHTML=(flipped?cards[ci][1]:cards[ci][0])+'<small>Nhấn để '+(flipped?'xem câu hỏi':'xem đáp án')+'</small>';document.getElementById('flashcount').textContent='Thẻ '+(ci+1)+' / '+cards.length}function flipCard(){flipped=!flipped;showCard()}function moveCard(n){ci=(ci+n+cards.length)%cards.length;flipped=false;showCard()}
+const qs=[
+{q:'Sản xuất kinh doanh góp phần trực tiếp vào điều gì?',a:['Tạo hàng hóa, dịch vụ và việc làm','Chỉ làm tăng chi tiêu','Loại bỏ mọi rủi ro','Không liên quan đời sống'],c:0,e:'Hoạt động này tạo sản phẩm, dịch vụ, việc làm, thu nhập và thúc đẩy kinh tế.'},
+{q:'Đặc điểm nổi bật của hợp tác xã là gì?',a:['Chỉ một người sở hữu','Thành viên tự nguyện hợp tác, tương trợ','Không có tổ chức','Chỉ hoạt động từ thiện'],c:1,e:'Hợp tác xã dựa trên sự tự nguyện hợp tác, tương trợ của các thành viên.'},
+{q:'Loại hình nào có thể phù hợp với một gia đình mở cửa hàng nhỏ?',a:['Hộ kinh doanh','Tập đoàn đa quốc gia','Cơ quan nhà nước','Không cần đăng ký dưới mọi trường hợp'],c:0,e:'Hộ kinh doanh có thể là lựa chọn để tìm hiểu trong tình huống này; cần tuân thủ quy định hiện hành.'},
+{q:'Doanh nghiệp có đặc điểm nào?',a:['Không cần tên riêng','Luôn chỉ có một chủ sở hữu','Được thành lập/đăng ký theo quy định pháp luật','Không có tài sản'],c:2,e:'Doanh nghiệp có tên riêng, tài sản, trụ sở giao dịch và được thành lập hoặc đăng ký theo pháp luật.'},
+{q:'Khi chọn mô hình kinh doanh, cách làm hợp lý là gì?',a:['Chọn theo tên gọi sang trọng','Cân nhắc vốn, quy mô, thành viên và pháp luật','Bắt chước bất kỳ người nổi tiếng nào','Không cần tính toán'],c:1,e:'Quyết định nên dựa trên nguồn lực, mục tiêu, quy mô, rủi ro và quy định pháp luật.'}
+];let qi=0,points=0,locked=false;
+function renderQuestion(){locked=false;const q=qs[qi];document.getElementById('qcount').textContent='Câu '+(qi+1)+' / '+qs.length;document.getElementById('question').textContent=q.q;document.getElementById('feedback').textContent='';document.getElementById('next').style.display='none';document.getElementById('bar').style.width=(qi/qs.length*100)+'%';const box=document.getElementById('answers');box.innerHTML='';q.a.forEach((a,i)=>{const b=document.createElement('button');b.className='answer';b.textContent=String.fromCharCode(65+i)+'. '+a;b.onclick=()=>choose(i,b);box.appendChild(b)})}
+function choose(i,btn){if(locked)return;locked=true;const q=qs[qi];if(i===q.c)points++;[...document.querySelectorAll('.answer')].forEach((b,j)=>{b.disabled=true;if(j===q.c)b.classList.add('correct')});if(i!==q.c)btn.classList.add('wrong');document.getElementById('score').textContent='Đúng: '+points;document.getElementById('feedback').textContent=q.e;document.getElementById('next').style.display='inline-block';document.getElementById('next').textContent=qi===qs.length-1?'Xem kết quả':'Câu tiếp theo →';}
+function nextQuestion(){if(qi<qs.length-1){qi++;renderQuestion()}else{document.getElementById('qcount').textContent='Hoàn thành';document.getElementById('question').textContent='Kết quả: '+points+'/'+qs.length+' câu đúng';document.getElementById('answers').innerHTML='';document.getElementById('feedback').textContent=points===5?'Xuất sắc! Bạn đã nắm khá chắc nội dung bài.':'Hãy xem lại phần mô hình và flashcard rồi thử lại nhé.';document.getElementById('bar').style.width='100%';const b=document.getElementById('next');b.textContent='Làm lại từ đầu';b.onclick=()=>{qi=0;points=0;document.getElementById('score').textContent='Đúng: 0';b.onclick=nextQuestion;renderQuestion()}}}
+renderQuestion();
+</script>
+</body></html>
